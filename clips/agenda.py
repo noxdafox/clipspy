@@ -165,8 +165,8 @@ class Rule:
         Equivalent to the CLIPS (remove-break) function.
 
         """
-        if not lib.RemoveBreak(self._env, self._ptr()):
-            raise CLIPSError("No breakpoint set")
+        if not lib.RemoveBreak(self._ptr()):
+            raise CLIPSError(self._env, 'No breakpoint set')
 
     def undefine(self):
         """Undefine the Rule.

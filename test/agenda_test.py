@@ -122,6 +122,22 @@ class TestRules(unittest.TestCase):
         self.env.build(DEFTEMPLATE)
         self.env.build(DEFTEMPLATERULE)
 
+    def test_rule_breakpoint(self):
+        """Breakpoints can be added and removed.
+
+        Regression: remove_breakpoint() passed the environment to RemoveBreak(),
+        which lost that parameter in CLIPS 6.4, raising TypeError.
+
+        """
+        rule = self.env.find_rule('rule-name')
+
+        rule.add_breakpoint()
+        rule.remove_breakpoint()
+
+        # removing a breakpoint which is not set is an error
+        with self.assertRaises(CLIPSError):
+            rule.remove_breakpoint()
+
     def test_rule_build(self):
         """Simple Rule build."""
         rule = self.env.find_rule('rule-name')
