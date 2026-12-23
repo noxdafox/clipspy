@@ -517,6 +517,7 @@ void Focus(Defmodule *);
 Defmodule *PopFocus(Environment *);
 Defmodule *GetFocus(Environment *);
 void DeleteAllActivations(Defmodule *);
+void RemoveAllActivations(Environment *);
 long long Run(Environment *, long long);
 
 /*********************/

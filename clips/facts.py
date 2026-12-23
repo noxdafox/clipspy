@@ -64,7 +64,7 @@ class Fact:
 
     def __del__(self):
         try:
-            lib.ReleaseFact(self._env, self._fact)
+            lib.ReleaseFact(self._fact)
         except (AttributeError, TypeError):
             pass  # mostly happening during interpreter shutdown
 
