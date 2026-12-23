@@ -385,8 +385,7 @@ class Agenda:
 
     def delete_activations(self):
         """Delete all activations in the agenda."""
-        if not lib.DeleteActivation(self._env, ffi.NULL):
-            raise CLIPSError(self._env)
+        lib.RemoveAllActivations(self._env)
 
     def clear_focus(self):
         """Remove all modules from the focus stack.

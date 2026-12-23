@@ -35,6 +35,25 @@ class TestAgenda(unittest.TestCase):
         self.env.build(DEFTEMPLATE)
         self.env.build(DEFRULE)
 
+    def test_delete_activations(self):
+        """All activations can be removed from the agenda.
+
+        Regression: delete_activations() called DeleteActivation(env, NULL).
+        CLIPS 6.3's EnvDeleteActivation dispatched a NULL activation to
+        RemoveAllActivations(env); CLIPS 6.4 split the two apart and
+        DeleteActivation now dereferences its argument, so the old call both
+        raised TypeError on the arity and would have crashed had only the
+        environment argument been dropped.
+
+        """
+        self.env.reset()
+        self.env.assert_string('(implied-fact implied-value)')
+        self.assertTrue(len(tuple(self.env.activations())) > 0)
+
+        self.env.delete_activations()
+
+        self.assertEqual(len(tuple(self.env.activations())), 0)
+
     def test_agenda_strategy(self):
         """Agenda strategy getting/setting."""
         for strategy in Strategy:
