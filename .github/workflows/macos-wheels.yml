@@ -16,7 +16,7 @@ jobs:
         PYTHON: ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14']
         PLATFORM:
           - { NAME: "Intel", ARCHITECTURE: "x86_64", RUNNER: "macos-13" }
-          - { NAME: "Silicon", ARCHITECTURE: "arm64", RUNNER: "macos-14" }
+          - { NAME: "Silicon", ARCHITECTURE: "arm64", RUNNER: "macos-26" }
     env:
       ARCHFLAGS: "-arch ${{ matrix.PLATFORM.ARCHITECTURE }}"
       MACOSX_DEPLOYMENT_TARGET: "11.0"
