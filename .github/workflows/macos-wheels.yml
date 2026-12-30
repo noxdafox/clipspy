@@ -13,7 +13,7 @@ jobs:
     runs-on: ${{ matrix.PLATFORM.RUNNER }}
     strategy:
       matrix:
-        PYTHON: ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14']
+        PYTHON: ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14', '3.15']
         PLATFORM:
           - { NAME: "Intel", ARCHITECTURE: "x86_64", RUNNER: "macos-13" }
           - { NAME: "Silicon", ARCHITECTURE: "arm64", RUNNER: "macos-26" }

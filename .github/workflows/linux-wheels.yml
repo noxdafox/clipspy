@@ -16,6 +16,7 @@ jobs:
           - { VERSION: "cp312-cp312", BINARY: "/opt/python/cp312-cp312/bin" }
           - { VERSION: "cp313-cp313", BINARY: "/opt/python/cp313-cp313/bin" }
           - { VERSION: "cp314-cp314", BINARY: "/opt/python/cp314-cp314/bin" }
+          - { VERSION: "cp315-cp315", BINARY: "/opt/python/cp315-cp315/bin" }
         MANYLINUX:
           # x86_64
           - { NAME: "manylinux_2_28_x86_64", RUNNER: "ubuntu-latest" }
