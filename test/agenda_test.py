@@ -35,6 +35,25 @@ class TestAgenda(unittest.TestCase):
         self.env.build(DEFTEMPLATE)
         self.env.build(DEFRULE)
 
+    def test_delete_activations(self):
+        """All activations can be removed from the agenda.
+
+        Regression: delete_activations() called DeleteActivation(env, NULL).
+        CLIPS 6.3's EnvDeleteActivation dispatched a NULL activation to
+        RemoveAllActivations(env); CLIPS 6.4 split the two apart and
+        DeleteActivation now dereferences its argument, so the old call both
+        raised TypeError on the arity and would have crashed had only the
+        environment argument been dropped.
+
+        """
+        self.env.reset()
+        self.env.assert_string('(implied-fact implied-value)')
+        self.assertTrue(len(tuple(self.env.activations())) > 0)
+
+        self.env.delete_activations()
+
+        self.assertEqual(len(tuple(self.env.activations())), 0)
+
     def test_agenda_strategy(self):
         """Agenda strategy getting/setting."""
         for strategy in Strategy:
@@ -121,6 +140,22 @@ class TestRules(unittest.TestCase):
         self.env = Environment()
         self.env.build(DEFTEMPLATE)
         self.env.build(DEFTEMPLATERULE)
+
+    def test_rule_breakpoint(self):
+        """Breakpoints can be added and removed.
+
+        Regression: remove_breakpoint() passed the environment to RemoveBreak(),
+        which lost that parameter in CLIPS 6.4, raising TypeError.
+
+        """
+        rule = self.env.find_rule('rule-name')
+
+        rule.add_breakpoint()
+        rule.remove_breakpoint()
+
+        # removing a breakpoint which is not set is an error
+        with self.assertRaises(CLIPSError):
+            rule.remove_breakpoint()
 
     def test_rule_build(self):
         """Simple Rule build."""

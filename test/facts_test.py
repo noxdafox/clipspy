@@ -43,6 +43,35 @@ class TestFacts(unittest.TestCase):
         self.env = Environment()
         self.env.build(DEFTEMPLATE)
 
+    def test_fact_retain_release_arity(self):
+        """RetainFact/ReleaseFact take the fact alone -- no environment.
+
+        Regression guard for the CLIPS 6.3 -> 6.4 migration. 6.3 spelled these
+        EnvIncrementFactCount(env, fact) / EnvDecrementFactCount(env, fact); 6.4
+        dropped the environment, since the retain count lives on the fact itself.
+        Fact.__del__ kept calling ReleaseFact(env, fact), and because cffi raises
+        TypeError for the arity -- which that except clause swallows along with the
+        interpreter-shutdown errors it targets -- every fact handed to Python was
+        retained for the life of the environment with no visible symptom.
+
+        NOTE: this pins the ABI contract, which is what silently changed. The
+        caller in Fact.__del__ cannot be asserted from inside the process: a
+        swallowed release has no in-process effect, and the resulting leak is only
+        reported by CLIPS at DestroyEnvironment ([ENVRNMNT8]).
+
+        """
+        from clips._clips import lib
+
+        fact = self.env.assert_string('(a-fact)')
+
+        lib.RetainFact(fact._fact)
+        lib.ReleaseFact(fact._fact)
+
+        # the 6.3 signature must be rejected, so a two-argument caller cannot
+        # quietly reappear behind a broad except clause
+        with self.assertRaises(TypeError):
+            lib.ReleaseFact(self.env._env, fact._fact)
+
     def test_facts(self):
         """Facts wrapper test."""
         template = self.env.find_template('template-fact')

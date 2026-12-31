@@ -165,8 +165,8 @@ class Rule:
         Equivalent to the CLIPS (remove-break) function.
 
         """
-        if not lib.RemoveBreak(self._env, self._ptr()):
-            raise CLIPSError("No breakpoint set")
+        if not lib.RemoveBreak(self._ptr()):
+            raise CLIPSError(self._env, 'No breakpoint set')
 
     def undefine(self):
         """Undefine the Rule.
@@ -385,8 +385,7 @@ class Agenda:
 
     def delete_activations(self):
         """Delete all activations in the agenda."""
-        if not lib.DeleteActivation(self._env, ffi.NULL):
-            raise CLIPSError(self._env)
+        lib.RemoveAllActivations(self._env)
 
     def clear_focus(self):
         """Remove all modules from the focus stack.
